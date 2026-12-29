@@ -109,7 +109,9 @@ const IDEAS = {
                     <ng-icon name="heroCheck" class="text-good" />{{ step }}
                   </p>
                 }
-                <p class="whitespace-pre-line" [class.text-bad]="m.failed">{{ m.content }}</p>
+                <p dir="auto" class="whitespace-pre-line" [class.text-bad]="m.failed">
+                  {{ m.content }}
+                </p>
                 @if (m.proposal; as p) {
                   <div class="mt-3 rounded-lg border border-line p-4">
                     <p class="font-medium">{{ title(p) }}</p>
