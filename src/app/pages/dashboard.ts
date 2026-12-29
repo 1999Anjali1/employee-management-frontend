@@ -113,8 +113,8 @@ import { DayPipe, DaysPipe, RangePipe } from '../ui/pipes';
               <ul class="space-y-3">
                 @for (x of departments; track x.name) {
                   <li class="grid grid-cols-[9rem_1fr_2rem] items-center gap-3 text-sm">
-                    <span class="truncate">{{ x.name }}</span
-                    ><span class="h-2.5 rounded-full bg-canvas"
+                    <span class="truncate">{{ x.name }}</span><span
+                      class="h-2.5 rounded-full bg-canvas"
                       ><span
                         class="block h-full rounded-full bg-brand"
                         [style.width.%]="(x.people / departments[0].people) * 100"

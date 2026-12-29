@@ -101,8 +101,12 @@ type Field = keyof EmployeeInput;
           }
         </datalist>
         <div class="mt-7 flex gap-2">
-          <button class="btn btn-main" [disabled]="busy()">{{ busy() ? 'Saving…' : 'Save' }}</button
-          ><a class="btn" [routerLink]="id() ? ['/people', id()] : '/people'">Cancel</a>
+          <button class="btn btn-main" [disabled]="busy()">
+            {{ busy() ? 'Saving…' : 'Save' }}</button><a
+            class="btn"
+            [routerLink]="id() ? ['/people', id()] : '/people'"
+            >Cancel</a
+          >
         </div>
       </form>
     }
