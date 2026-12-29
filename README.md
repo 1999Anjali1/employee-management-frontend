@@ -1,188 +1,58 @@
-# 🏢 EMS Suite — Employee Management System (Frontend)
+# EMS Suite
 
-![Angular](https://img.shields.io/badge/Angular-21.2.8-red?style=flat&logo=angular)
-![TailwindCSS](https://img.shields.io/badge/TailwindCSS-4.0-blue?style=flat&logo=tailwindcss)
-![TypeScript](https://img.shields.io/badge/TypeScript-5.9-blue?style=flat&logo=typescript)
-![Vercel](https://img.shields.io/badge/Deployed-Vercel-black?style=flat&logo=vercel)
+HR teams often track leave and document dates in spreadsheets. EMS Suite puts people, leave approvals and document expiry (QID, passport, visa) in one place, with an assistant that respects each person's role.
 
-A modern, AI-powered Employee Management System built with **Angular 21**, featuring real-time dashboards, interactive charts, and intelligent HR tools powered by **Groq AI**.
+This is the **Angular** app. The API is in [employee-management-backend](https://github.com/1999Anjali1/employee-management-backend) (Node.js, Express, PostgreSQL).
 
-🌐 **Live Demo:** [https://employee-management-frontend-ivory-ten.vercel.app](https://employee-management-frontend-ivory-ten.vercel.app)  
-🔙 **Backend Repo:** [employee-management-backend](https://github.com/1999Anjali1/employee-management-backend)
+**Live demo:** https://employee-management-frontend-ivory-ten.vercel.app. Choose a role on the sign-in page. The free server can take about a minute to wake up.
 
----
+![Home page for HR](docs/screenshots/home-hr.png)
 
-## ✨ Features
+## What each role can do
 
-### Core Features
-- 🔐 **JWT Authentication** — Secure login, register, forgot/reset password
-- 👥 **Employee CRUD** — Add, edit, delete, and list employees with pagination
-- 🔍 **Smart Search** — Real-time search by name or department
-- 📊 **Interactive Dashboard** — Bar, Pie, Line, Doughnut charts using Chart.js
-- 📱 **Responsive Design** — Mobile-friendly with hamburger sidebar navigation
-- 🔔 **Toast Notifications** — Success/error feedback for all actions
-- 🗑️ **Delete Modal** — Confirmation modal instead of browser alert
+| | Employee | Manager | HR admin |
+|---|---|---|---|
+| Request leave and see the balance | ✓ | ✓ | ✓ |
+| See who is away (but not why) | ✓ | ✓ | ✓ |
+| Approve or reject leave | | Own team | Everyone else |
+| See salaries | Own | Own | ✓ |
+| Manage people, documents and access | | | ✓ |
+| Read the activity log | | | ✓ |
 
-### AI-Powered Features 🤖
-- **AI HR Chatbot** — Natural language Q&A about workforce (Groq/LLaMA 3.3)
-- **AI Salary Recommendation** — Suggests salary range based on department + position
-- **AI Employee Insights** — One-click analysis: summary, tenure, salary rank, strengths
-- **AI Resume Parser** — Upload PDF → auto-fills employee form instantly
+## The assistant
 
----
+Ask "Who is away next week?" or "Book annual leave 2027-03-07 to 2027-03-09". It answers from live data, shows what it looked up, and **prepares** requests. Nothing is sent until you press Confirm.
 
-## 🛠️ Tech Stack
+![The assistant prepares a leave request](docs/screenshots/assistant.png)
 
-| Layer | Technology | Version |
-|---|---|---|
-| Framework | Angular (Standalone) | 21.2.8 |
-| Styling | Tailwind CSS | 4.3.0 |
-| Charts | Chart.js + ng2-charts | Latest |
-| Icons | @ng-icons/heroicons | Latest |
-| HTTP Client | Angular HttpClient | 21.x |
-| Auth | JWT (localStorage) | - |
-| Routing | Angular Router (Lazy) | 21.x |
-| Deployment | Vercel | - |
+## Design decisions
 
----
+- **The session is an HttpOnly cookie**, not a token in `localStorage`, so scripts cannot read it. Vercel forwards `/api` to the API, which keeps everything on one origin.
+- **The server decides, the app only reflects it.** Guards and hidden buttons are for convenience. Every rule is checked again by the API.
+- **Leave is checked while you choose dates**, by the same server code that saves the request, so the preview and the result cannot differ.
+- **One small `loader()` helper** loads every list. It drops answers to older questions, so fast typing in the search box never shows the wrong result.
+- **Signals, `OnPush` and no Zone.js.** The first download is about 90 kB compressed.
+- **Accessibility:** native dialogs, labelled controls, visible focus and a layout that works on a phone.
 
-## 🚀 Getting Started
+## Run it locally
 
-### Prerequisites
-- Node.js v18+
-- Angular CLI v21+
+Start the [API](https://github.com/1999Anjali1/employee-management-backend) first. It listens on port 3000.
 
 ```bash
-npm install -g @angular/cli
-```
-
-### Installation
-
-```bash
-# Clone the repository
-git clone https://github.com/1999Anjali1/employee-management-frontend.git
-cd employee-management-frontend
 npm install
-ng serve
+npm start        # http://localhost:4200, forwards /api to port 3000
+npm test
+npm run build
 ```
 
-Open your browser at `http://localhost:4200`
+## Structure
 
----
-
-## ⚙️ Environment Configuration
-
-**`src/environments/environment.ts`** (Local):
-```typescript
-export const environment = {
-  production: false,
-  apiUrl: 'http://localhost:3000/api'
-};
+```
+src/app/
+  core/        API client, session, guards, date helpers, loader
+  ui/          shared parts: dialog, status, pager, toasts
+  pages/       one file for each screen
+  assistant/   the assistant panel
 ```
 
-**`src/environments/environment.prod.ts`** (Production):
-```typescript
-export const environment = {
-  production: true,
-  apiUrl: 'https://employee-management-backend-lms2.onrender.com/api'
-};
-```
-
----
-
-## 📁 Project Structure
-src/
-├── app/
-│   ├── components/
-│   │   ├── ai-chatbot/          # 🤖 AI HR Chatbot widget
-│   │   ├── layout/              # Sidebar + Top Navbar shell
-│   │   ├── pages/
-│   │   │   ├── employee-list/   # Table with search + pagination
-│   │   │   └── employee-form/   # Add/Edit form + AI Resume Parser
-│   │   └── toast/               # Toast notification component
-│   ├── guards/
-│   │   └── auth.guard.ts        # JWT route protection
-│   ├── interceptors/
-│   │   └── auth.interceptor.ts  # Auto-inject Bearer token
-│   ├── pages/
-│   │   ├── dashboard/           # Analytics + AI insights
-│   │   ├── login/               # Login with split layout
-│   │   ├── register/            # New user registration
-│   │   ├── profile/             # Edit profile + change password
-│   │   ├── forgot-password/     # Request password reset
-│   │   └── reset-password/      # Reset via email token
-│   └── services/
-│       ├── employee.service.ts  # Employee + AI API calls
-│       ├── auth.service.ts      # Auth API calls + session
-│       └── toast.service.ts     # Global toast notifications
-└── environments/
-├── environment.ts           # Dev config
-└── environment.prod.ts      # Prod config
-
----
-
-## 🤖 AI Features Details
-
-### 1. HR Chatbot
-Floating chat widget powered by Groq LLaMA 3.3 70B:
-- *"How many employees do we have?"*
-- *"Who joined after 2022?"*
-- *"List all Engineering employees"*
-- Salary and personal data are **never revealed** (privacy enforced)
-
-### 2. AI Salary Recommendation
-- Select Department + enter Position in Add Employee form
-- Click **🤖 AI** button next to Salary field
-- AI analyzes existing team salaries + market knowledge
-- Returns min / recommended / max range
-- Auto-fills salary field with recommended value
-
-### 3. AI Employee Insights
-- Click **🤖 AI** button on any employee row
-- Modal shows: Summary, Salary Analysis, Tenure, Department Rank, Key Strengths, HR Recommendation
-- Powered by Groq LLaMA with full team data as context
-
-### 4. AI Resume Parser
-- Upload PDF resume in Add Employee form
-- AI extracts: name, email, phone, position, department
-- Form fields auto-filled instantly
-- Shows loading spinner → green checkmark on success
-
----
-
-## 🏗️ Build for Production
-
-```bash
-ng build --configuration production
-```
-
-Output: `dist/frontend/browser/`
-
----
-
-## 📦 Key Dependencies
-
-```json
-{
-  "@angular/core": "^21.2.0",
-  "chart.js": "latest",
-  "ng2-charts": "latest",
-  "@ng-icons/core": "latest",
-  "@ng-icons/heroicons": "latest",
-  "tailwindcss": "^4.3.0",
-  "flowbite": "^4.0.2"
-}
-```
-
----
-
-## 👩‍💻 Author
-
-**Anjali P**
-- GitHub: [@1999Anjali1](https://github.com/1999Anjali1)
-
----
-
-## 📄 License
-
-This project is open source and available under the [MIT License](LICENSE).
+More screens: [person](docs/screenshots/person.png), [calendar](docs/screenshots/calendar.png)

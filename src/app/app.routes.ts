@@ -1,49 +1,87 @@
 import { Routes } from '@angular/router';
-import { authGuard } from './guards/auth.guard';
+import { guestOnly, roles, signedIn } from './core/guards';
 
 export const routes: Routes = [
-  { path: '', redirectTo: 'dashboard', pathMatch: 'full' },
   {
     path: 'login',
-    loadComponent: () => import('./components/pages/login/login').then(m => m.Login)
-  },
-  {
-    path: 'register',
-    loadComponent: () => import('./components/pages/register/register').then(m => m.Register)
+    title: 'Sign in',
+    canActivate: [guestOnly],
+    loadComponent: () => import('./pages/login').then((m) => m.Login),
   },
   {
     path: 'forgot-password',
-    loadComponent: () => import('./components/pages/forgot-password/forgot-password').then(m => m.ForgotPassword)
+    title: 'Reset your password',
+    loadComponent: () => import('./pages/forgot-password').then((m) => m.ForgotPassword),
   },
   {
     path: 'reset-password',
-    loadComponent: () => import('./components/pages/reset-password/reset-password').then(m => m.ResetPassword)
+    title: 'Choose a password',
+    loadComponent: () => import('./pages/reset-password').then((m) => m.ResetPassword),
   },
   {
     path: '',
-    canActivate: [authGuard],
-    loadComponent: () => import('./components/pages/layout/layout').then(m => m.Layout),
+    canActivate: [signedIn],
+    loadComponent: () => import('./pages/shell').then((m) => m.Shell),
     children: [
       {
-        path: 'dashboard',
-        loadComponent: () => import('./components/pages/dashboard/dashboard').then(m => m.Dashboard)
+        path: '',
+        pathMatch: 'full',
+        title: 'Home',
+        loadComponent: () => import('./pages/dashboard').then((m) => m.Dashboard),
       },
       {
-        path: 'employees',
-        loadComponent: () => import('./components/pages/employee-list/employee-list').then(m => m.EmployeeList)
+        path: 'people',
+        title: 'People',
+        loadComponent: () => import('./pages/people').then((m) => m.People),
       },
       {
-        path: 'employees/add',
-        loadComponent: () => import('./components/pages/employee-form/employee-form').then(m => m.EmployeeForm)
+        path: 'people/new',
+        title: 'Add employee',
+        canActivate: [roles('admin')],
+        loadComponent: () => import('./pages/person-form').then((m) => m.PersonForm),
       },
       {
-        path: 'employees/edit/:id',
-        loadComponent: () => import('./components/pages/employee-form/employee-form').then(m => m.EmployeeForm)
+        path: 'people/:id',
+        title: 'Employee',
+        loadComponent: () => import('./pages/person').then((m) => m.Person),
       },
       {
-        path: 'profile',
-        loadComponent: () => import('./components/pages/profile/profile').then(m => m.Profile)
-      }
-    ]
-  }
+        path: 'people/:id/edit',
+        title: 'Edit employee',
+        canActivate: [roles('admin')],
+        loadComponent: () => import('./pages/person-form').then((m) => m.PersonForm),
+      },
+      {
+        path: 'leave',
+        title: 'Leave',
+        loadComponent: () => import('./pages/leave').then((m) => m.Leave),
+      },
+      {
+        path: 'calendar',
+        title: 'Calendar',
+        loadComponent: () => import('./pages/calendar').then((m) => m.Calendar),
+      },
+      {
+        path: 'documents',
+        title: 'Documents',
+        loadComponent: () => import('./pages/documents').then((m) => m.Documents),
+      },
+      {
+        path: 'activity',
+        title: 'Activity',
+        canActivate: [roles('admin')],
+        loadComponent: () => import('./pages/activity').then((m) => m.Activity),
+      },
+      {
+        path: 'account',
+        title: 'Your account',
+        loadComponent: () => import('./pages/account').then((m) => m.Account),
+      },
+      {
+        path: '**',
+        title: 'Page not found',
+        loadComponent: () => import('./pages/not-found').then((m) => m.NotFound),
+      },
+    ],
+  },
 ];

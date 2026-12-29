@@ -1,14 +1,11 @@
-import { Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-import { Toast } from './components/pages/toast/toast';
-import { AiChatbot } from "./components/ai-chatbot/ai-chatbot/ai-chatbot";
+import { Toasts } from './ui/toasts';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, Toast, AiChatbot],
-  templateUrl: './app.html',
-  styleUrl: './app.scss'
+  imports: [RouterOutlet, Toasts],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: `<router-outlet /><app-toasts />`,
 })
-export class App {
-  title = 'frontend';
-}
+export class App {}
