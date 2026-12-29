@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@a
 import { toSignal } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
 import { filter, map, take } from 'rxjs';
-import { Toasts } from './ui/toasts';
+import { Toasts } from './shared';
 
 /** The first page waits for the server. A free server can sleep, so say what is happening. */
 @Component({

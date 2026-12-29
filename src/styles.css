@@ -1,97 +1,42 @@
 @import 'tailwindcss';
 @import '@fontsource-variable/inter';
 
+/* Design tokens. Components use these names, so a colour is changed in one place. */
 @theme {
   --font-sans: 'Inter Variable', system-ui, sans-serif;
-  --color-canvas: #f5f6f8;
-  --color-ink: #17202e;
-  --color-muted: #566173;
-  --color-line: #dfe3e9;
-  --color-brand: #1f4fd1;
-  --color-brand-dark: #183fa8;
-  --color-brand-soft: #e9effd;
-  --color-good: #17663f;
-  --color-good-soft: #e2f3ea;
-  --color-warn: #875200;
-  --color-warn-soft: #fdf0d8;
-  --color-bad: #ad2323;
-  --color-bad-soft: #fce8e7;
+  --color-canvas: #f4f6f9;
+  --color-ink: #16223a;
+  --color-muted: #55617a;
+  --color-line: #dde3ec;
+  --color-field: #aab4c5;
+  --color-nav: #13213f;
+  --color-brand: #2359d8;
+  --color-brand-dark: #1b48b3;
+  --color-brand-soft: #e8effd;
+  --color-good: #146c43;
+  --color-good-soft: #dff3e8;
+  --color-warn: #845000;
+  --color-warn-soft: #fdefd3;
+  --color-bad: #b02525;
+  --color-bad-dark: #8d1c1c;
+  --color-bad-soft: #fde8e7;
+  --shadow-card: 0 1px 2px rgb(22 34 58 / 0.05);
+  --shadow-float: 0 12px 32px -8px rgb(22 34 58 / 0.28);
 }
 
 @layer base {
   body {
     @apply bg-canvas font-sans text-[15px] leading-relaxed text-ink antialiased;
   }
-  button:not(:disabled),
-  select,
-  summary {
+  button:not(:disabled) {
     cursor: pointer;
   }
   :focus-visible {
-    outline: 2px solid var(--color-brand);
-    outline-offset: 2px;
+    @apply outline-2 outline-offset-2 outline-brand;
   }
-  h1 {
-    @apply text-2xl leading-tight font-semibold tracking-tight;
+  dialog::backdrop {
+    background: rgb(19 33 63 / 0.5);
   }
-  h2 {
-    @apply text-base font-semibold;
-  }
-}
-
-@layer components {
-  .card {
-    @apply rounded-xl border border-line bg-white;
-  }
-  .btn {
-    @apply inline-flex min-h-10 items-center justify-center gap-2 rounded-lg border border-line bg-white px-4 text-sm font-medium whitespace-nowrap text-ink transition-colors hover:bg-canvas disabled:cursor-not-allowed disabled:opacity-55;
-  }
-  .btn-main {
-    @apply border-brand bg-brand text-white hover:border-brand-dark hover:bg-brand-dark;
-  }
-  .btn-bad {
-    @apply border-line text-bad hover:bg-bad-soft;
-  }
-  .btn-small {
-    @apply min-h-9 px-3;
-  }
-  .btn-icon {
-    @apply inline-flex size-10 items-center justify-center rounded-lg text-xl text-muted hover:bg-canvas hover:text-ink;
-  }
-  .input {
-    @apply block min-h-10 w-full rounded-lg border border-[#b9c1cc] bg-white px-3 text-sm text-ink placeholder:text-muted/80 aria-invalid:border-bad;
-  }
-  textarea.input {
-    @apply py-2;
-  }
-  .label {
-    @apply mb-1.5 block text-sm font-medium;
-  }
-  .field-error {
-    @apply mt-1.5 text-sm text-bad;
-  }
-  .link {
-    @apply font-medium text-brand hover:underline;
-  }
-  .badge {
-    @apply inline-flex items-center rounded-md px-2 py-0.5 text-xs font-medium whitespace-nowrap;
-  }
-  .table {
-    @apply w-full text-left text-sm;
-  }
-  .table th {
-    @apply border-b border-line px-5 py-3 text-xs font-medium text-muted;
-  }
-  .table td {
-    @apply border-b border-line px-5 py-3 align-middle;
-  }
-  .table tbody tr:last-child td {
-    @apply border-b-0;
-  }
-}
-
-dialog::backdrop {
-  background: rgb(23 32 46 / 0.45);
 }
 @media (prefers-reduced-motion: reduce) {
   * {

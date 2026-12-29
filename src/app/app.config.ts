@@ -10,7 +10,7 @@ import { provideIcons } from '@ng-icons/core';
 import { routes } from './app.routes';
 import { apiInterceptor } from './core/api.interceptor';
 import { PageTitle } from './core/page-title';
-import { icons } from './ui/icons';
+import { icons } from './shared/icons';
 
 export const appConfig: ApplicationConfig = {
   providers: [
