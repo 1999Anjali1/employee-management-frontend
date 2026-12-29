@@ -50,9 +50,9 @@ import {
       }
     </app-page-header>
 
-    <div class="mb-5 grid grid-cols-2 gap-3 lg:grid-cols-[1fr_13rem_12.5rem_auto]">
+    <div class="mb-5 grid grid-cols-2 gap-3 xl:grid-cols-[1fr_13rem_12.5rem_auto]">
       <app-search
-        class="max-lg:col-span-2"
+        class="max-xl:col-span-2"
         label="Search by name, email or job title"
         [control]="search"
       />
@@ -71,7 +71,7 @@ import {
       />
       @if (admin()) {
         <app-select
-          class="lg:w-36"
+          class="xl:w-36"
           label="Status"
           [options]="states"
           [value]="status()"
