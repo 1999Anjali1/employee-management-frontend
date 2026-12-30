@@ -40,7 +40,7 @@ const SIZES = {
         aria-hidden="true"
       ></span>
     } @else if (icon()) {
-      <ng-icon [name]="icon()" [class.text-lg]="!size().startsWith('icon')" />
+      <ng-icon class="shrink-0" [name]="icon()" [class.text-lg]="!size().startsWith('icon')" />
     }
     <ng-content />
   `,

@@ -43,6 +43,7 @@ import { Button, FormField, Input } from '../shared';
             The free server is waking up. This can take about a minute.
           </p>
         }
+        <p class="text-center text-sm text-muted">New employee? Ask your HR team for an invite.</p>
       </form>
       @if (options()?.demo) {
         <div below class="mt-5 rounded-2xl border border-line bg-white p-6 shadow-card">
@@ -55,6 +56,7 @@ import { Button, FormField, Input } from '../shared';
               <button
                 appButton
                 variant="soft"
+                class="px-2!"
                 type="button"
                 [icon]="role.icon"
                 [disabled]="busy()"
