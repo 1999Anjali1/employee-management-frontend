@@ -10,6 +10,41 @@ jobs:
       - uses: actions/setup-node@v5
         with: { node-version: 22, cache: npm }
       - run: npm ci
-      - run: npx prettier --check src
+      - run: npx prettier --check src e2e
       - run: npm test
       - run: npm run build
+
+  # The whole app in a real browser: this frontend, the real API and PostgreSQL.
+  browser:
+    needs: test
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env: { POSTGRES_PASSWORD: postgres, POSTGRES_DB: ems }
+        ports: ['5432:5432']
+        options: --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/checkout@v5
+        with: { repository: 1999Anjali1/employee-management-backend, path: api }
+      - uses: actions/setup-node@v5
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Start the API with demo data
+        working-directory: api
+        env:
+          DATABASE_URL: postgresql://postgres:postgres@localhost:5432/ems
+          JWT_SECRET: only-for-this-test-run-0123456789abcdef
+          DEMO_MODE: 'true'
+        run: |
+          npm ci --omit=dev
+          node index.js > api.log 2>&1 &
+          timeout 60 sh -c 'until curl -sf localhost:3000/api/health; do sleep 1; done'
+      - run: npm run e2e
+      - if: failure()
+        run: cat api/api.log
+      - if: failure()
+        uses: actions/upload-artifact@v4
+        with: { name: playwright-report, path: playwright-report }
