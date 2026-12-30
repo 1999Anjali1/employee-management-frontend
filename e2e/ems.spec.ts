@@ -35,14 +35,16 @@ test('an employee requests leave and the manager approves it', async ({ browser 
 test('the assistant prepares a request but sends nothing before Confirm', async ({ page }) => {
   await signIn(page, 'Employee');
   await page.goto('/leave');
-  const before = await page.getByRole('main').getByRole('listitem').count();
+  const requests = page.getByRole('main').getByRole('listitem');
+  await expect(requests.filter({ hasText: 'Annual leave' }).first()).toBeVisible();
+  const before = await requests.count();
   await page.getByRole('button', { name: 'Ask assistant' }).click();
   await page
     .getByLabel(/question/i)
     .fill(`Book annual leave ${sundayIn(12)} to ${sundayIn(12, 1)}`);
   await page.keyboard.press('Enter');
   await expect(page.getByRole('button', { name: 'Confirm' })).toBeVisible();
-  expect(await page.getByRole('main').getByRole('listitem').count()).toBe(before);
+  await expect(requests).toHaveCount(before);
   await page.getByRole('button', { name: 'Confirm' }).click();
   await expect(page.getByText('Sent to your manager.')).toBeVisible();
 });
