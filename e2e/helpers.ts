@@ -8,14 +8,15 @@ export async function signIn(page: Page, role: Role) {
   await expect(page.getByRole('heading', { name: /^Hello/ })).toBeVisible();
 }
 
-/** Opens a calendar field and moves forward until the day is on screen. */
+/** Opens a calendar field, moves forward to the right month and chooses the day. */
 export async function pickDate(page: Page, field: string, day: string) {
   await page.getByRole('button', { name: field }).click();
-  const target = page.locator(`[data-day="${day}"]`);
-  for (let month = 0; month < 24 && !(await target.count()); month++) {
+  const shown = (await page.locator('[data-day]').first().getAttribute('data-day'))!;
+  const month = (date: string) => Number(date.slice(0, 4)) * 12 + Number(date.slice(5, 7));
+  for (let left = month(day) - month(shown); left > 0; left--) {
     await page.getByRole('button', { name: 'Next month', exact: true }).last().click();
   }
-  await target.click();
+  await page.locator(`[data-day="${day}"]`).click();
 }
 
 /** The Sunday of a week this many weeks from now, as YYYY-MM-DD, moved by some days. */
